@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Iran — شهر می‌سوزد. تصمیم با توست.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0b0d;
+    --panel:#14171c;
+    --panel-2:#1a1e25;
+    --line:#262b33;
+    --siren:#d7263d;
+    --amber:#f2a900;
+    --text:#e9e7e2;
+    --muted:#868c96;
+    --mono: 'JetBrains Mono', monospace;
+    --fa: 'Vazirmatn', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--text);
+    font-family:var(--fa);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--siren);color:#fff;}
+
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;right:0;left:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6%;
+    background:linear-gradient(to bottom, rgba(10,11,13,0.95), transparent);
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:1px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--siren);
+    box-shadow:0 0 8px var(--siren);
+    animation:pulse 1.6s infinite ease-in-out;
+  }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+  nav a{
+    font-size:14px;color:var(--muted);margin-inline-start:28px;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--text);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:0 6%;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .radar{
+    position:absolute;
+    top:50%;left:50%;
+    width:1200px;height:1200px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:
+      repeating-radial-gradient(circle, transparent 0, transparent 119px, rgba(215,38,61,.06) 120px),
+      conic-gradient(from 0deg, rgba(215,38,61,.25), transparent 25%);
+    opacity:.55;
+    animation:spin 14s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+  .skyline{
+    position:absolute;bottom:0;left:0;right:0;
+    height:220px;
+    background:
+      linear-gradient(var(--void), transparent 0),
+      repeating-linear-gradient(90deg,
+        var(--panel) 0 40px, transparent 40px 46px);
+    clip-path:polygon(
+      0% 100%, 0% 60%, 4% 60%, 4% 40%, 9% 40%, 9% 70%, 14% 70%, 14% 30%,
+      20% 30%, 20% 55%, 26% 55%, 26% 20%, 32% 20%, 32% 50%, 38% 50%, 38% 65%,
+      44% 65%, 44% 15%, 50% 15%, 50% 45%, 56% 45%, 56% 60%, 62% 60%, 62% 25%,
+      68% 25%, 68% 55%, 74% 55%, 74% 35%, 80% 35%, 80% 65%, 86% 65%, 86% 45%,
+      92% 45%, 92% 70%, 96% 70%, 96% 50%, 100% 50%, 100% 100%
+    );
+    opacity:.9;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;letter-spacing:2px;
+    color:var(--amber);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:20px;
+    z-index:2;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--amber);}
+  h1{
+    font-size:clamp(38px, 7vw, 92px);
+    font-weight:900;
+    line-height:1.15;
+    max-width:14ch;
+    z-index:2;
+    text-shadow:0 0 40px rgba(215,38,61,.25);
+  }
+  h1 span{color:var(--siren);}
+  .sub{
+    margin-top:22px;
+    max-width:46ch;
+    font-size:clamp(15px,1.8vw,19px);
+    color:var(--muted);
+    line-height:1.9;
+    z-index:2;
+  }
+  .cta-row{
+    margin-top:36px;
+    display:flex;gap:14px;flex-wrap:wrap;
+    z-index:2;
+  }
+  .btn{
+    font-family:var(--fa);
+    font-weight:700;
+    font-size:15px;
+    padding:14px 28px;
+    border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .btn-primary{background:var(--siren);color:#fff;}
+  .btn-primary:hover{background:#b81f34;}
+  .btn-ghost{border-color:var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--muted);}
+
+  /* dispatch ticker */
+  .ticker-wrap{
+    z-index:2;
+    margin-top:56px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:rgba(20,23,28,.6);
+    backdrop-filter:blur(4px);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:12px 0;
+  }
+  .ticker{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--muted);
+    animation:ticker 28s linear infinite;
+  }
+  .ticker b{color:var(--amber);font-weight:700;}
+  .ticker .r{color:var(--siren);font-weight:700;}
+  @keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:120px 6%;position:relative;}
+  .section-head{margin-bottom:60px;max-width:60ch;}
+  .section-head .eyebrow{color:var(--muted);}
+  .section-head .eyebrow::before{background:var(--muted);}
+  .section-head h2{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.3;}
+  .section-head p{color:var(--muted);margin-top:16px;font-size:16px;line-height:1.9;}
+
+  /* about */
+  .about{border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;
+  }
+  .about-grid p{color:var(--muted);line-height:2;font-size:16px;margin-bottom:18px;}
+  .about-grid p b{color:var(--text);}
+  .stat-block{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .stat{background:var(--void);padding:26px;}
+  .stat .n{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--amber);}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px;}
+
+  /* features / dispatch board */
+  .features{border-bottom:1px solid var(--line);background:var(--panel);}
+  .card-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);
+  }
+  .card{
+    background:var(--void);
+    padding:32px 28px;
+    transition:background .2s;
+  }
+  .card:hover{background:var(--panel-2);}
+  .card .code{
+    font-family:var(--mono);color:var(--siren);font-size:13px;font-weight:700;
+    margin-bottom:16px;display:block;
+  }
+  .card h3{font-size:19px;font-weight:700;margin-bottom:10px;}
+  .card p{color:var(--muted);font-size:14.5px;line-height:1.85;}
+
+  /* map/gallery mock */
+  .gallery{border-bottom:1px solid var(--line);}
+  .map-mock{
+    position:relative;
+    height:420px;
+    border:1px solid var(--line);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--panel);
+    overflow:hidden;
+  }
+  .blip{
+    position:absolute;width:10px;height:10px;border-radius:50%;
+    background:var(--siren);box-shadow:0 0 0 0 rgba(215,38,61,.6);
+    animation:blip 2s infinite;
+  }
+  @keyframes blip{
+    0%{box-shadow:0 0 0 0 rgba(215,38,61,.6);}
+    70%{box-shadow:0 0 0 22px rgba(215,38,61,0);}
+    100%{box-shadow:0 0 0 0 rgba(215,38,61,0);}
+  }
+  .blip.amber{background:var(--amber);box-shadow:0 0 0 0 rgba(242,169,0,.6);animation-name:blipA;}
+  @keyframes blipA{
+    0%{box-shadow:0 0 0 0 rgba(242,169,0,.6);}
+    70%{box-shadow:0 0 0 22px rgba(242,169,0,0);}
+    100%{box-shadow:0 0 0 0 rgba(242,169,0,0);}
+  }
+  .map-label{
+    position:absolute;bottom:20px;right:24px;
+    font-family:var(--mono);font-size:12px;color:var(--muted);
+  }
+  .map-label b{color:var(--text);}
+
+  /* notify */
+  .notify{
+    text-align:center;
+    background:radial-gradient(ellipse at center, rgba(215,38,61,.08), transparent 70%);
+  }
+  .notify h2{font-size:clamp(30px,5vw,54px);font-weight:900;max-width:16ch;margin:0 auto 18px;}
+  .notify p{color:var(--muted);max-width:48ch;margin:0 auto 36px;line-height:1.9;}
+  .notify-form{
+    display:flex;gap:10px;justify-content:center;max-width:480px;margin:0 auto;flex-wrap:wrap;
+  }
+  .notify-form input{
+    flex:1;min-width:200px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--text);
+    padding:14px 18px;
+    font-family:var(--fa);
+    font-size:14px;
+    border-radius:2px;
+  }
+  .notify-form input:focus{outline:none;border-color:var(--siren);}
+  .status-msg{margin-top:16px;font-size:13px;color:var(--amber);font-family:var(--mono);min-height:18px;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 6%;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  footer .logo{font-size:12px;}
+  footer .fmuted{color:var(--muted);font-size:13px;font-family:var(--mono);}
+
+  @media(max-width:800px){
+    .about-grid{grid-template-columns:1fr;}
+    nav{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .radar, .ticker, .blip, .logo .dot{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="dot"></span> EMERGENCY IRAN</div>
+  <nav>
+    <a href="#about">درباره بازی</a>
+    <a href="#features">ویژگی‌ها</a>
+    <a href="#map">نقشه شهر</a>
+    <a href="#notify">اطلاع‌رسانی</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="radar"></div>
+  <div class="eyebrow">بازی نقش‌آفرینی چندنفره — دنیای باز</div>
+  <h1>یک شهر.<br>هفت نقش. <span>یک زندگی.</span></h1>
+  <p class="sub">در «Emergency Iran» با بازیکن‌های دیگه توی یه شهر زنده زندگی کن. پلیس باش، آتش‌نشان، امدادگر، راننده — یا فقط یه شهروند که آزادانه توی خیابون‌ها می‌چرخه. هر نقش، یه زندگی متفاوت توی همون شهره.</p>
+  <div class="cta-row">
+    <button class="btn btn-primary">اطلاع بده وقتی منتشر شد</button>
+    <a href="#about" class="btn btn-ghost">دیدن جزئیات بازی</a>
+  </div>
+  <div class="skyline"></div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <b>پلیس</b> در حال تعقیب یک خودروی مشکوک — بزرگراه شمال &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="r">آتش‌نشان</span> در راه یک آتش‌سوزی — منطقه ۶ &nbsp;&nbsp;|&nbsp;&nbsp;
+      <b>امدادگر</b> در حال انتقال مصدوم — میدان مرکزی &nbsp;&nbsp;|&nbsp;&nbsp;
+      راننده اتوبوس خط ۱۲ در ایستگاه بعدی &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="r">مکانیک</span> در حال تعمیر خودرو در بزرگراه &nbsp;&nbsp;|&nbsp;&nbsp;
+      <b>راننده کامیون</b> بار خود را تحویل داد &nbsp;&nbsp;|&nbsp;&nbsp;
+      یک شهروند تازه وارد شهر شد &nbsp;&nbsp;|&nbsp;&nbsp;
+      <b>پلیس</b> در حال تعقیب یک خودروی مشکوک — بزرگراه شمال &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="r">آتش‌نشان</span> در راه یک آتش‌سوزی — منطقه ۶ &nbsp;&nbsp;|&nbsp;&nbsp;
+      <b>امدادگر</b> در حال انتقال مصدوم — میدان مرکزی &nbsp;&nbsp;|&nbsp;&nbsp;
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-head">
+    <div class="eyebrow">درباره بازی</div>
+    <h2>یک شهر زنده، هفت زندگی موازی</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p><b>Emergency Iran</b> یک بازی نقش‌آفرینی چندنفره‌ی دنیای‌باز است. همه‌ی بازیکن‌ها همزمان توی یک شهرند؛ هرکس یک نقش انتخاب می‌کند و شهر با تصمیم‌های همه شکل می‌گیرد.</p>
+      <p>پلیس دنبال مجرم می‌گردد، آتش‌نشان به آتش‌سوزی می‌رسد، امدادگر مصدوم را نجات می‌دهد — و همین لحظه یک شهروند دیگر فقط دارد رانندگی می‌کند. هیچ اسکریپت از پیش تعیین‌شده‌ای نیست، هرچه پیش می‌آید از تعامل بازیکن‌هاست.</p>
+      <p>هر نقش، ابزار و مسئولیت خودش رو داره؛ از دستگیری مجرم تا تحویل بار با کامیون. می‌تونی هر وقت خواستی نقشت رو عوض کنی.</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat"><div class="n">۷</div><div class="l">نقش قابل انتخاب</div></div>
+      <div class="stat"><div class="n">۱۲</div><div class="l">منطقه شهری قابل کاوش</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l">بازیکن‌های آنلاین همزمان</div></div>
+      <div class="stat"><div class="n">۲۴/۷</div><div class="l">شهری که هیچ‌وقت نمی‌خوابد</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-head">
+    <div class="eyebrow">نقش‌ها</div>
+    <h2>هر نقش، یه زندگی متفاوت توی همون شهر</h2>
+    <p>هروقت خواستی نقشت رو عوض کن — شهر همیشه یکیه، تجربه‌ت هر بار فرق می‌کنه.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <span class="code">👮 پلیس</span>
+      <h3>حفظ نظم شهر</h3>
+      <p>به اتفاقات اضطراری رسیدگی می‌کنی و مجرم‌ها رو دستگیر می‌کنی.</p>
+    </div>
+    <div class="card">
+      <span class="code">🚒 آتش‌نشان</span>
+      <h3>مهار بحران</h3>
+      <p>به آتش‌سوزی‌ها و حوادث شهری رسیدگی می‌کنی.</p>
+    </div>
+    <div class="card">
+      <span class="code">🚑 امدادگر</span>
+      <h3>نجات جان‌ها</h3>
+      <p>به افراد آسیب‌دیده کمک می‌کنی و آن‌ها رو منتقل می‌کنی.</p>
+    </div>
+    <div class="card">
+      <span class="code">🚌 راننده اتوبوس</span>
+      <h3>حرکت شهر</h3>
+      <p>مسافرها رو بین ایستگاه‌ها جابه‌جا می‌کنی.</p>
+    </div>
+    <div class="card">
+      <span class="code">🔧 مکانیک</span>
+      <h3>سرپا نگه‌داشتن خیابون‌ها</h3>
+      <p>خودروهای خراب رو تعمیر یا جابه‌جا می‌کنی.</p>
+    </div>
+    <div class="card">
+      <span class="code">🚚 راننده کامیون</span>
+      <h3>چرخ اقتصاد شهر</h3>
+      <p>بارها رو در شهر حمل می‌کنی.</p>
+    </div>
+    <div class="card">
+      <span class="code">🏙️ شهروند</span>
+      <h3>یه زندگی آزاد</h3>
+      <p>آزادانه توی شهر می‌چرخی، رانندگی می‌کنی و با بقیه بازیکن‌ها تعامل داری.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="map">
+  <div class="section-head">
+    <div class="eyebrow">نقشه شهر</div>
+    <h2>هر نقطه چشمک‌زن، یه بازیکن دیگه‌ست</h2>
+  </div>
+  <div class="map-mock">
+    <div class="blip" style="top:30%;right:22%;"></div>
+    <div class="blip amber" style="top:55%;right:48%;"></div>
+    <div class="blip" style="top:70%;right:70%;"></div>
+    <div class="blip amber" style="top:20%;right:65%;"></div>
+    <div class="blip" style="top:45%;right:85%;"></div>
+    <div class="map-label">نقشه زنده شهر &nbsp;·&nbsp; <b>۵ بازیکن فعال نزدیک تو</b></div>
+  </div>
+</section>
+
+<section class="notify" id="notify">
+  <div class="eyebrow" style="justify-content:center;">هنوز در حال توسعه</div>
+  <h2>اولین کسی باش که خبردار می‌شود</h2>
+  <p>بازی هنوز آماده انتشار نیست. ایمیلت رو بذار تا خبر دمو، تریلر و تاریخ انتشار رو مستقیم بهت بدیم.</p>
+  <form class="notify-form" onsubmit="return handleSubmit(event)">
+    <input type="email" placeholder="ایمیلت رو وارد کن" required>
+    <button type="submit" class="btn btn-primary">ثبت‌نام</button>
+  </form>
+  <div class="status-msg" id="statusMsg"></div>
+</section>
+
+<footer>
+  <div class="logo"><span class="dot"></span> EMERGENCY IRAN</div>
+  <div class="fmuted">© 2026 — این یک پروژه در حال ساخت است</div>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  document.getElementById('statusMsg').textContent = '✓ ثبت شد. به‌محض آماده شدن دمو خبرت می‌کنیم.';
+  e.target.reset();
+  return false;
+}
+</script>
+
+</body>
+</html>
